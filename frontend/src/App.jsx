@@ -55,7 +55,7 @@ function App() {
   ];
 
   // 👉 Edge (connection line)
-  const edges = [{ id: "e1-2", source: "1", target: "2" }];
+  const edges = [{ id: "e1-2", source: "1", target: "2 " }];
 
   return (
     <div style={{ height: "100vh" }}>
