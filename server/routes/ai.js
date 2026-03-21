@@ -2,7 +2,7 @@ import { Router } from "express";
 const router = Router();
 import Prompt from "../models/prompt.js";
 
-// 👉 AI Route
+//  AI Route
 router.post("/ask-ai", async (req, res) => {
   const { prompt } = req.body;
 
