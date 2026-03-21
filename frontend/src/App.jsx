@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import ReactFlow from "reactflow";
 import "reactflow/dist/style.css";
 
@@ -7,6 +7,7 @@ function App() {
   const [output, setOutput] = useState("");
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const backendurl = "https://futureblink-j07d.onrender.com";
 
   // 👉 HANDLE SCREEN RESIZE
   useEffect(() => {
@@ -28,7 +29,7 @@ function App() {
 
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/ask-ai", {
+      const res = await fetch(`${backendurl}/api/ask-ai`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -59,7 +60,7 @@ function App() {
         return;
       }
 
-      const res = await fetch("http://localhost:5000/api/save", {
+      const res = await fetch(`${backendurl}/api/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -81,9 +82,7 @@ function App() {
   const nodes = [
     {
       id: "1",
-      position: isMobile
-        ? { x: 50, y: 100 }
-        : { x: 100, y: 120 },
+      position: isMobile ? { x: 50, y: 100 } : { x: 100, y: 120 },
       style: {
         width: isMobile ? 220 : 250,
         padding: 10,
