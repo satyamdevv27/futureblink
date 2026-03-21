@@ -9,7 +9,7 @@ function App() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const backendurl = "https://futureblink-j07d.onrender.com";
 
-  // 👉 HANDLE SCREEN RESIZE
+  //  HANDLE SCREEN RESIZE
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
@@ -52,7 +52,7 @@ function App() {
     }
   };
 
-  // 👉 SAVE DATA
+  //  SAVE DATA
   const saveData = async () => {
     try {
       if (!input || !output) {
@@ -78,7 +78,7 @@ function App() {
     }
   };
 
-  // 👉 NODES (RESPONSIVE)
+  //  NODES (RESPONSIVE)
   const nodes = [
     {
       id: "1",
@@ -138,7 +138,7 @@ function App() {
     },
   ];
 
-  // 👉 EDGES
+  //  EDGES
   const edges = [{ id: "e1-2", source: "1", target: "2" }];
 
   return (
